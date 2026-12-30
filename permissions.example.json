@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "grants": {
+    "launch_apps": true,
+    "volume_control": true,
+    "file_search": true,
+    "window_control": true,
+    "clipboard_access": true,
+    "media_control": true,
+    "open_urls": true,
+    "workstation_control": false,
+    "allowed_directories": [
+      "%USERPROFILE%\\Documents",
+      "%USERPROFILE%\\Desktop",
+      "%USERPROFILE%\\Downloads",
+      "%PROJECT_DIR%"
+    ]
+  },
+  "safety_restrictions": {
+    "require_confirmation": [
+      "permanent_deletion",
+      "send_message",
+      "send_email",
+      "make_purchase",
+      "share_private_files"
+    ],
+    "pause_when_workstation_locked": true
+  },
+  "connectors": {
+    "local_desktop": {
+      "name": "Local Desktop Control",
+      "status": "connected",
+      "description": "Allowlisted app launching, volume adjustment, and safe directory file opening",
+      "verified": true
+    },
+    "web_browser": {
+      "name": "Web Browser",
+      "status": "not_implemented",
+      "description": "Default browser navigation and web content lookup (Planned — not yet implemented)",
+      "verified": false
+    },
+    "google_calendar": {
+      "name": "Google Calendar",
+      "status": "pending_auth",
+      "description": "Read schedule and manage events (Requires Google OAuth)",
+      "verified": false
+    },
+    "email": {
+      "name": "Email Integration",
+      "status": "pending_auth",
+      "description": "Inbox search and draft preparation (Requires IMAP/SMTP/OAuth)",
+      "verified": false
+    },
+    "notion": {
+      "name": "Notion Workspace",
+      "status": "pending_auth",
+      "description": "Search Notion pages and sync tasks (Requires Notion API token)",
+      "verified": false
+    }
+  }
+}

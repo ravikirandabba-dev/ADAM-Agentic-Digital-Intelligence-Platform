@@ -1,0 +1,34 @@
+{
+  "id": "daily_planner",
+  "name": "Daily Plan Generator",
+  "version": "1.0.0",
+  "description": "Transforms unorganized raw notes, tasks, and priorities into a structured, time-blocked daily plan tailored to Ravi's timezone (Asia/Kolkata).",
+  "triggers": [
+    "create a plan",
+    "daily plan",
+    "plan my day",
+    "schedule my day",
+    "turn these notes into a plan"
+  ],
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "notes": {
+        "type": "string",
+        "description": "Raw unorganized notes, tasks, or bullet points provided by the user."
+      },
+      "start_time": {
+        "type": "string",
+        "description": "Starting time for the day schedule (e.g. '09:00 AM' or '09:00'). Defaults to 09:00 AM.",
+        "default": "09:00 AM"
+      },
+      "focus_priority": {
+        "type": "string",
+        "description": "The primary objective or focus area for the day.",
+        "default": "General Productivity"
+      }
+    },
+    "required": ["notes"]
+  },
+  "entry_point": "handler:execute"
+}

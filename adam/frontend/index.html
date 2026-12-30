@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADAM - Personal AI Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-core">
+          <span class="brand-title">ADAM</span>
+          <span class="brand-sub">Lead Assistant to Ravi Kiran</span>
+        </div>
+        <div class="tz-badge">Asia/Kolkata (IST)</div>
+      </div>
+
+      <div class="header-status">
+        <!-- Assistant State Badge -->
+        <div id="stateBadge" class="state-badge state-idle">
+          <span class="state-dot"></span>
+          <span id="stateText">IDLE</span>
+        </div>
+
+        <!-- Voice Readiness Indicator -->
+        <div id="voiceBadge" class="voice-badge">
+          <span class="voice-icon">🔊</span>
+          <span id="voiceText">Checking Voice...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Latency & Telemetry HUD -->
+    <div class="telemetry-bar">
+      <div class="metric-item">
+        <span class="metric-label">Transcription</span>
+        <span id="metricTranscription" class="metric-value">-- ms</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <span class="metric-label">Model Response</span>
+        <span id="metricModel" class="metric-value">-- ms</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <span class="metric-label">First Audio (ElevenLabs)</span>
+        <span id="metricAudio" class="metric-value">-- ms</span>
+      </div>
+    </div>
+
+    <!-- Quick Action Bar -->
+    <div class="toolbar">
+      <button id="btnVoiceTest" class="btn btn-secondary">
+        <span>🎙️</span> Test Alexander's Voice
+      </button>
+      <button id="btnDemoSkill" class="btn btn-secondary">
+        <span>🗓️</span> Demo Skill: Daily Plan
+      </button>
+      <button id="btnStop" class="btn btn-danger" title="Instantly interrupt and discard audio">
+        <span>🛑</span> STOP (Interrupt)
+      </button>
+    </div>
+
+    <!-- Conversation Feed -->
+    <main id="chatFeed" class="chat-feed">
+      <div class="system-message">
+        <p><strong>Adam Online</strong>. Push-to-Talk or type below to begin. Press <strong>STOP</strong> at any time to interrupt audio.</p>
+      </div>
+    </main>
+
+    <!-- Error Toast Notification -->
+    <div id="errorToast" class="error-toast hidden">
+      <div class="toast-content">
+        <span class="toast-icon">⚠️</span>
+        <div class="toast-body">
+          <div id="toastMessage" class="toast-title">An error occurred</div>
+          <div id="toastHint" class="toast-hint">Actionable hint goes here</div>
+        </div>
+      </div>
+      <button id="btnDismissToast" class="toast-close">&times;</button>
+    </div>
+
+    <!-- Input Control Footer -->
+    <footer class="app-footer">
+      <div class="input-container">
+        <!-- Push To Talk Button -->
+        <button id="btnPtt" class="btn-ptt" title="Push to Talk (Hold or Click)">
+          <span class="ptt-icon">🎙️</span>
+          <span id="pttText" class="ptt-label">Push to Talk</span>
+        </button>
+
+        <!-- Text Input -->
+        <input 
+          type="text" 
+          id="userInput" 
+          class="chat-input" 
+          placeholder="Speak via mic or type a message to Adam..."
+          autocomplete="off"
+        >
+
+        <!-- Send Button -->
+        <button id="btnSend" class="btn btn-primary">Send</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
